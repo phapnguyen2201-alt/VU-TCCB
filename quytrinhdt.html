@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quy trình Bổ nhiệm – Mobile</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f9fc;
+  padding: 20px;
+  color: #000;
+  font-size: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* NÚT NHÁNH */
+.node {
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  display: inline-block;
+  margin: 8px 0;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* PASTEL */
+.level1 { background: rgba(255,152,178,0.32); box-shadow:0 0 10px rgba(255,152,178,0.6);}
+.level2 { background: rgba(151,201,255,0.32); box-shadow:0 0 10px rgba(151,201,255,0.6);}
+.level3 { background: rgba(167,241,199,0.32); box-shadow:0 0 10px rgba(167,241,199,0.6);}
+.level4 { background: rgba(255,236,179,0.32); box-shadow:0 0 10px rgba(255,236,179,0.6);}
+.level5 { background: rgba(218,190,255,0.32); box-shadow:0 0 10px rgba(218,190,255,0.6);}
+
+.child {
+  padding-left: 15px;
+  border-left: 2px dashed #ddd;
+  margin-left: 10px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📌 Quy trình Bổ nhiệm – NHNN</h1>
+
+<!-- LEVEL 1 -->
+<div class="node level1" data-target="lv1">Bổ nhiệm</div>
+<div id="lv1" class="child">
+
+    <!-- LEVEL 2 -->
+    <div class="node level2" data-target="lv2a">Vụ, Cục và tương đương thuộc NHTW</div>
+    <div id="lv2a" class="child">
+
+        <!-- LEVEL 3 -->
+        <div class="node level3" data-target="lv3a">Vụ, Cục và tương đương</div>
+        <div id="lv3a" class="child">
+
+            <div class="node level4" data-target="lv4a">Bổ nhiệm từ nguồn bên ngoài</div>
+            <div id="lv4a" class="child">
+                <div class="node level5">Ban Thường vụ → Quyết định → Công bố</div>
+                <div class="node level5">Tập thể lãnh đạo → Quyết định → Công bố</div>
+            </div>
+
+            <div class="node level4" data-target="lv4b">Bổ nhiệm từ nguồn tại chỗ</div>
+            <div id="lv4b" class="child">
+
+                <div class="node level5" data-target="lv5a">Đề xuất chủ trương</div>
+                <div id="lv5a" class="child">
+                    <div class="node level5">Quy trình 4 bước → Quyết định → Công bố</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Cùng cấp level 3 -->
+        <div class="node level3">Đơn vị sự nghiệp</div>
+        <div class="node level3">NHNN Chi nhánh Khu vực</div>
+
+    </div>
+
+    <div class="node level2">Doanh nghiệp thuộc NHNN quản lý</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".node").forEach(item => {
+  item.addEventListener("click", () => {
+    const id = item.getAttribute("data-target");
+    if (id) {
+      const block = document.getElementById(id);
+      block.style.display = block.style.display === "block" ? "none" : "block";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
